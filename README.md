@@ -1,5 +1,9 @@
 # Agent Eval Framework
 
+[![CI](https://github.com/goker/agent-eval-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/goker/agent-eval-framework/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A production-grade evaluation and continuous improvement system for AI agents and agentic workflows.
 
 ## The Problem
@@ -150,6 +154,54 @@ The framework implements a 6-step improvement cycle:
 └─────────────────────────────────────────────────────────┘
 ```
 
+## 🚀 Real-World Use Cases
+
+We've included 3 complete, runnable examples that solve real problems:
+
+### Use Case 1: Customer Support Agent
+**Problem:** Support responses are robotic, miss emotional cues, and don't resolve issues.
+
+```bash
+python examples/use_case_1_customer_support.py
+```
+
+**What you'll learn:**
+- Handling angry customers with empathy-first responses
+- Structured output (Acknowledgment → Solution → Next Steps)
+- Edge cases for urgent issues, cancellations, and feature requests
+
+### Use Case 2: Code Review Agent
+**Problem:** Code reviews miss security vulnerabilities and give vague feedback.
+
+```bash
+python examples/use_case_2_code_review.py
+```
+
+**What you'll learn:**
+- Security-first review priorities (SQL injection, memory leaks, race conditions)
+- Severity-based output (CRITICAL → LOW)
+- Always providing working fix code, not just descriptions
+
+### Use Case 3: Sales Email Agent
+**Problem:** Cold emails get 2% response rates (industry average: 5-15%).
+
+```bash
+python examples/use_case_3_sales_email.py
+```
+
+**What you'll learn:**
+- Personalization beyond "I saw you work at {company}"
+- The 75-word maximum rule
+- Follow-up and breakup email strategies
+
+### Interactive Tutorial
+
+New to the framework? Start here:
+
+```bash
+python examples/quickstart_tutorial.py
+```
+
 ## Architecture
 
 ```
@@ -160,18 +212,16 @@ agent-eval-framework/
 │       ├── dimensions.py        # EvalDimension enum & scoring
 │       ├── evaluator.py         # Core AgentEvaluator class
 │       ├── trainer.py           # AgentTrainer with training loop
-│       ├── prompts.py           # Prompt optimization utilities
-│       └── memory.py            # Training history & tracking
+│       └── prompts.py           # Prompt optimization utilities
 ├── examples/
-│   ├── basic_evaluation.py      # Simple evaluation example
-│   ├── continuous_training.py   # Automated improvement loop
-│   └── custom_dimensions.py     # Adding custom eval dimensions
+│   ├── quickstart_tutorial.py   # Interactive 5-min tutorial
+│   ├── use_case_1_customer_support.py
+│   ├── use_case_2_code_review.py
+│   ├── use_case_3_sales_email.py
+│   ├── basic_evaluation.py
+│   └── continuous_training.py
 ├── tests/
-│   └── ...
-└── docs/
-    ├── architecture.md          # System design details
-    ├── dimensions.md            # Deep dive on eval dimensions
-    └── best_practices.md        # Patterns that work
+└── .github/workflows/ci.yml     # Automated testing
 ```
 
 ## Best Practices for Prompt Improvement

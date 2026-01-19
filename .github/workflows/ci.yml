@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run linting
+        run: |
+          pip install ruff
+          ruff check src/
+
+      - name: Run type checking
+        run: |
+          pip install mypy
+          mypy src/agent_eval --ignore-missing-imports || true
+
+      - name: Test imports
+        run: |
+          python -c "from agent_eval import AgentEvaluator, AgentTrainer, TestCase, EvalDimension"
+          echo "All imports successful"
+
+      - name: Run examples
+        run: |
+          python examples/quickstart_tutorial.py
+          python examples/use_case_1_customer_support.py
+          python examples/use_case_2_code_review.py
+          python examples/use_case_3_sales_email.py
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build package
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Check package
+        run: |
+          pip install twine
+          twine check dist/*
